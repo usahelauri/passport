@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Вертолёт · Паспорт квартиры</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#object"><img src="./mark.svg" width="40" height="40" alt="">вертолёт</a>
+<nav><a href="#object">Об объекте</a><a href="#layout">Планировка</a><a href="#house">О доме</a></nav>
+<button id="share"><i data-i="share"></i><span>Поделиться</span></button>
+</div></header>
+<main id="object" class="wrap">
+<div class="intro"><h1></h1><p id="location"><i data-i="pin"></i><span></span></p></div>
+<div class="hero">
+<section id="viewer" aria-label="Интерактивная модель квартиры">
+<div id="surface" tabindex="0" aria-label="Осмотр квартиры"><div id="plan" hidden></div></div>
+<div class="modes" role="group" aria-label="Режим просмотра">
+<button data-mode="3d" aria-pressed="true"><i data-i="cube"></i>3D</button>
+<button data-mode="plan"><i data-i="plan"></i>План</button>
+<button data-mode="walk"><i data-i="walk"></i>Прогулка</button>
+</div>
+<button class="round" id="expand" aria-label="На весь экран" title="На весь экран"><i data-i="expand"></i></button>
+<div id="zoom"><button aria-label="Приблизить" id="plus"><i data-i="plus"></i></button><button aria-label="Отдалить" id="minus"><i data-i="minus"></i></button></div>
+<button class="round" id="reset" title="Сбросить ракурс" aria-label="Сбросить ракурс"><i data-i="reset"></i></button>
+<div id="picker" hidden><button id="current" aria-expanded="false"><span></span><i data-i="down"></i></button><div id="places" hidden></div></div>
+<div id="stick" hidden aria-label="Движение"><div></div></div>
+<div id="loading" role="status">Загружаем квартиру…</div>
+</section>
+<aside>
+<div class="price"><strong></strong><div></div></div>
+<dl id="facts"></dl>
+<button id="go"><i data-i="walk"></i>Прогуляться по квартире</button>
+</aside>
+</div>
+<section id="interior"><div class="heading"><h2>Интерьер</h2><div class="arrows"><button class="round" id="prev" aria-label="Предыдущий вид"><i data-i="left"></i></button><button class="round" id="next" aria-label="Следующий вид"><i data-i="right"></i></button></div></div><div id="gallery"></div></section>
+<div class="details">
+<section id="layout"><h2>Планировка</h2><div id="rooms"></div></section>
+<section id="house"><h2>О доме</h2><dl></dl><h2>О квартире</h2><dl></dl></section>
+</div>
+<footer>Демонстрационный объект. Все характеристики вымышлены</footer>
+</main>
+<dialog id="sharing"><button id="close" class="round" aria-label="Закрыть"><i data-i="close"></i></button><h2>Поделиться</h2><input readonly aria-label="Ссылка на квартиру"><button id="copy">Скопировать ссылку</button></dialog>
+</body></html>
