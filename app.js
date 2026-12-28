@@ -1,5 +1,5 @@
 import {layout} from './layout.js'
-import {viewer} from './viewer.js'
+import {viewer} from './viewer.js?v=2'
 const $=q=>document.querySelector(q)
 const paths={
   cube:'M12 2 21 7 21 17 12 22 3 17 3 7Z M3 7 12 12 21 7 M12 12V22',

@@ -243,7 +243,10 @@ export async function viewer(d,plan,base,icons){
   }
   new ResizeObserver(resize).observe(surface)
   try{
-    renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})
+    const output=document.createElement('canvas')
+    const context=output.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'})
+    if(context)renderer=new T.WebGLRenderer({canvas:output,context,antialias:true,alpha:true})
+    else renderer=(await import('./software.js')).software(d)
     renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1))
     canvas=renderer.domElement;surface.prepend(canvas)
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
